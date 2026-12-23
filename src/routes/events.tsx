@@ -75,12 +75,8 @@ function Events() {
         </div>
         <article aria-labelledby="parade-title" className="mb-6 border border-border bg-card p-6 md:p-8">
           <h3 id="parade-title" className="text-2xl md:text-3xl font-extrabold tracking-tight text-center">
-            Thank you to everyone who made The 2nd Annual Parade magical
+            Thank you to everyone who made The 2nd Annual Christmas Parade magical!
           </h3>
-          <p className="mt-4 text-center text-muted-foreground leading-relaxed">
-            <span className="block">Hemlock Valley Volunteer Fire Department</span>
-            <span className="block">Hemlock Valley Trail Society</span>
-          </p>
           <video
             aria-label="The 2nd Annual Parade video"
             controls
