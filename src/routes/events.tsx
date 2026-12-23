@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionLabel } from "../components/site/SectionLabel";
 import eventsHero from "../assets/gallery/utvs-trail.jpeg";
+import paradeVideo from "../assets/hemlock-parade-2026.mp4.asset.json";
+import paradePoster from "../assets/hemlock-parade-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/events")({
   component: Events,
@@ -11,6 +13,10 @@ export const Route = createFileRoute("/events")({
         name: "description",
         content: "Upcoming events, monthly meetings and what's happening on Hemlock Mountain.",
       },
+      { property: "og:title", content: "Events & Updates — Hemlock Valley Trail Society" },
+      { property: "og:description", content: "Upcoming events, monthly meetings and what's happening on Hemlock Mountain." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
@@ -67,6 +73,26 @@ function Events() {
             What's Happening on Hemlock
           </h2>
         </div>
+        <article aria-labelledby="parade-title" className="mb-6 border border-border bg-card p-6 md:p-8">
+          <h3 id="parade-title" className="text-2xl md:text-3xl font-extrabold tracking-tight text-center">
+            Thank you to everyone who made The 2nd Annual Parade magical
+          </h3>
+          <p className="mt-4 text-center text-muted-foreground leading-relaxed">
+            <span className="block">Hemlock Valley Volunteer Fire Department</span>
+            <span className="block">Hemlock Valley Trail Society</span>
+          </p>
+          <video
+            aria-label="The 2nd Annual Parade video"
+            controls
+            playsInline
+            preload="none"
+            poster={paradePoster.url}
+            className="mt-6 mx-auto block w-full max-w-[360px] aspect-[5/9] bg-foreground object-contain"
+          >
+            <source src={paradeVideo.url} type="video/mp4" />
+            Your browser does not support embedded video. <a href={paradeVideo.url}>Watch the parade video</a>.
+          </video>
+        </article>
         <div className="grid gap-6 md:grid-cols-3">
           {updates.map((u) => (
             <article
